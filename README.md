@@ -1,5 +1,7 @@
 # Erdős Problem #609 for four colours: f(4) = 7 in Lean
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24702001.svg)](https://doi.org/10.5281/zenodo.24702001)
+
 **Claim.** Every colouring of the edges of the complete graph K₁₇ with four colours contains a monochromatic odd
 cycle of length at most 7, and some 4-colouring contains none of length at most 5. In the notation of
 [Erdős Problem #609](https://www.erdosproblems.com/609), f(4) = 7.
@@ -129,8 +131,8 @@ on this repository.
 
 ## How to cite
 
-Jon Radoff, *Erdős Problem #609 for four colours: f(4) = 7 in Lean*, v1.0.0 (2026). See also `CITATION.cff`.
-(The Zenodo DOI will be added with the v1.0.0 release.)
+Jon Radoff, *Erdős Problem #609 for four colours: f(4) = 7 in Lean*, v1.0.0 (2026), Zenodo,
+doi:[10.5281/zenodo.24702001](https://doi.org/10.5281/zenodo.24702001) (all versions: [10.5281/zenodo.24702000](https://doi.org/10.5281/zenodo.24702000)). See also `CITATION.cff`.
 
 ## Licences
 
