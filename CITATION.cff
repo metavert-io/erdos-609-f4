@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this proof, please cite it as below."
+title: "Erdős Problem #609 for four colours: f(4) = 7 in Lean"
+type: software
+authors:
+  - family-names: Radoff
+    given-names: Jon
+version: 1.0.0
+date-released: 2026-11-30
+license: MIT
+keywords:
+  - Erdős problems
+  - Ramsey theory
+  - monochromatic odd cycles
+  - Lean 4
+  - formal proof
+  - SAT certificates
+  - LRAT
+abstract: >-
+  A Lean 4 proof, checked end to end by the Lean kernel, that every 4-colouring of the edges of K_17 has a
+  monochromatic odd cycle of length at most 7 and that some 4-colouring has none of length at most 5, so f(4) = 7 in
+  Erdős Problem #609, for the definition of f in google-deepmind/formal-conjectures. The value was first claimed by
+  ipezygj (2026) with a SAT computation; this is an independent re-verification. The lower bound follows from a
+  construction of Day and Johnson (2017). Hand lemmas, some of them from ipezygj's write-up, reduce the upper bound to
+  six finite statements, each proved in Lean from CNF generators with soundness proofs and LRAT certificates replayed
+  by a checker proved sound in Lean. Produced by an AI agent pipeline (Claude Code, with Codex and Gemini as lemma
+  proposers and reviewers) under the direction of Jon Radoff.

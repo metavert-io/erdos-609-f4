@@ -1,0 +1,20 @@
+{
+  "title": "Erdős Problem #609 for four colours: f(4) = 7 in Lean",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Radoff, Jon"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "Erdős problems",
+    "Ramsey theory",
+    "monochromatic odd cycles",
+    "Lean 4",
+    "formal proof",
+    "SAT certificates"
+  ],
+  "description": "A Lean 4 proof, checked end to end by the Lean kernel, that f(4) = 7 in Erdős Problem #609: every 4-colouring of the edges of K_17 has a monochromatic odd cycle of length at most 7, and some 4-colouring has none of length at most 5. The statement uses the definition of f in google-deepmind/formal-conjectures. The value f(4) = 7 was first claimed by ipezygj (2026) with a SAT computation; this is an independent re-verification and, as far as we know, the first kernel-checked proof. The lower bound follows from a construction of Day and Johnson (2017). Only the case n = 4 is settled; the problem's question about the growth of f(n) remains open. Includes the Lean sources with pinned build files and a reproduction script (MIT) and a note (CC BY 4.0). The work was produced by an AI agent pipeline directed by Jon Radoff; see the README for details and credits.",
+  "notes": "The note is licensed CC BY 4.0 (c) 2026 Jon Radoff; the Lean sources, build files and scripts are MIT (c) 2026 Metavert LLC, except three definitions copied from formal-conjectures (Apache License 2.0, (c) The Formal Conjectures Authors)."
+}
