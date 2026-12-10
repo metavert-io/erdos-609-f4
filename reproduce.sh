@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # reproduce.sh: rebuild and check the Lean proof of f(4) = 7 (Erdős Problem #609, the case n = 4).
 #
-#   ./reproduce.sh                 the segmented proof (default): about 8.5-11 min, 11.4-12.6 GB peak memory
-#   ./reproduce.sh --single        each certificate in one declaration: about 8-11 min, 14-18 GB peak memory
-#   ./reproduce.sh --leanchecker   also replay the compiled module through the kernel (5-7 min, 8.7 GB)
+#   ./reproduce.sh                 the segmented proof (default): about 5.5 min, 11.3 GB peak memory
+#   ./reproduce.sh --single        each certificate in one declaration: about 5 min, 17.1 GB peak memory
+#   ./reproduce.sh --leanchecker   also replay the compiled module through the kernel (3 min, 8.5 GB)
 #
-# Needs elan (which installs the pinned Lean 4.33.1), git and curl, about 13 GB of free memory (about 19 GB
+# Needs elan (which installs the pinned Lean 4.33.1), git and curl, about 12 GB of free memory (about 18 GB
 # with --single) and about 8 GB of disk. Times are for one 2026 Apple-silicon desktop, without downloads.
 # Steps: (1) SHA-256 of the sources and build files against SHA256SUMS; (2) the dependencies pinned in
 # lake-manifest.json and Mathlib's build cache; (3) the definitions copied from formal-conjectures, compared

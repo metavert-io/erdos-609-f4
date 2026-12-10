@@ -5,8 +5,8 @@ type: software
 authors:
   - family-names: Radoff
     given-names: Jon
-version: 1.0.0
-date-released: 2026-11-30
+version: 1.1.0
+date-released: 2026-12-10
 license: MIT
 doi: 10.5281/zenodo.24702000
 identifiers:

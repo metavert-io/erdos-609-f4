@@ -1,6 +1,7 @@
 # Erdős Problem #609 for four colours: a Lean proof that f(4) = 7
 
-Jon Radoff, 30 November 2026. This note is licensed under CC BY 4.0.
+Jon Radoff, 30 November 2026; revised 10 December 2026 for version 1.1.0, which has a smaller certificate for the
+(5,3,3) cover (sections 4 and 5). This note is licensed under CC BY 4.0.
 
 ## Summary
 
@@ -142,12 +143,15 @@ quantifies over all colourings or graphs on 9, 10 or 17 vertices. For each, the 
 
 There are 34 certificates: 32 for the blob claims (1 + 3 + 6 + 22), one for Lemma G1 and one for the cover. They
 were found with CaDiCaL [CaD], trimmed with lrat-trim [LT] and pre-checked with the verified checker cake_lpr [CL];
-as trimmed LRAT text files they total 1,866,713 bytes, and the proof file stores them as packed numbers. The Lean
-proof trusts none of these tools: every clause is regenerated inside Lean and every proof step is re-checked by the
-kernel. The checker is written with recursors and the kernel's primitive natural-number operations, so that the
-kernel can evaluate it efficiently. In the default (*segmented*) proof file the two long certificates are split into
-3 and 13 declarations joined by explicit interface clauses (`checkSeg_sound`), which lowers the peak memory of the
-check.
+as trimmed binary LRAT files they total 1,585,801 bytes, and the proof file stores them as packed numbers. The
+largest is the cover's: 67,642 hints and 278,944 bytes since version 1.1.0, against 96,262 hints and 559,856 bytes
+in version 1.0.0. The smaller one was found by proof-compiler [PC], which solved the cover's formula again
+restricted to the clauses that the previous proof used as hints, twice; it uses 2,599 of the formula's 71,237
+clauses and refutes the unchanged formula, so it adds nothing to what is trusted. The Lean proof trusts none of
+these tools: every clause is regenerated inside Lean and every proof step is re-checked by the kernel. The checker
+is written with recursors and the kernel's primitive natural-number operations, so that the kernel can evaluate it
+efficiently. In the default (*segmented*) proof file the two long certificates are split into 3 and 9 declarations
+joined by explicit interface clauses (`checkSeg_sound`), which lowers the peak memory of the check.
 
 ## 5. What is trusted, and how to check it
 
@@ -165,10 +169,12 @@ check.
 * Re-checks: `leanchecker`, which ships with Lean, replayed every declaration of the compiled proof through the
   kernel again. This guards against declarations that reach the environment without a kernel check. It uses the
   same kernel, so it is not an independent implementation; independent kernels such as lean4lean were not run.
-* Cost on one 2026 Apple-silicon desktop: the segmented file (2,129 KiB) builds in 8.5 to 11 minutes with a peak of
-  11.4 to 12.6 GB, of which about 5.7 GB is `import Mathlib`. The variant with each certificate in one declaration
-  (1,690 KiB) builds in 8 to 11 minutes with a peak of 14 to 18 GB. leanchecker replays the segmented module in
-  5 to 7 minutes (8.7 GB).
+* Cost on one 2026 Apple-silicon desktop with little else running (version 1.1.0): the segmented file (1,900 KiB)
+  builds in about 5.3 minutes with a peak of 11.3 GB, of which about 5.7 GB is `import Mathlib`. The variant with
+  each certificate in one declaration (1,583 KiB) builds in about 4.5 minutes with a peak of 17.1 GB. leanchecker
+  replays the segmented module in 3 minutes (8.5 GB). On the same day version 1.0.0 took 5.6 minutes and 13.6 GB,
+  5.4 minutes and 18.7 GB, and 3.5 minutes (8.7 GB); with other jobs running, its builds had taken up to twice as
+  long.
 
 The repository's `reproduce.sh` builds the proof with the pinned toolchain and libraries and prints the axioms. It
 compares the copied definitions with the pinned formal-conjectures file and checks the SHA-256 sums of the sources.
@@ -183,7 +189,8 @@ degree. This led to Lemmas 1, 2 and 4 and to a split by degree frames, which shr
 39.6 GB (the smallest proof for each profile case) to 228 MB. The two-blob principle and Lemma G1 then brought them
 to about 1.5 MB, small enough to replay in the kernel. Finally the encoders and the normal forms were proved in
 Lean, which removes the SAT tools from the trusted base; for this the certificates were solved again for the
-formulas that the Lean generators produce, which gave the 1.87 MB of section 4. The Lean proof uses only this last
+formulas that the Lean generators produce, which gave 1.87 MB of certificates. In version 1.1.0 the smaller cover
+certificate from proof-compiler [PC] brought this to the 1.59 MB of section 4. The Lean proof uses only this last
 route; the profile computation and the intermediate certificates were checks along the way. These sizes and times
 come from our records of the computation; the certificates themselves are in the proof files.
 
@@ -239,3 +246,6 @@ on the repository.
   doi:10.4230/LIPIcs.SAT.2026.28.
 * [LT] A. Biere and F. Pollitt, lrat-trim, https://github.com/arminbiere/lrat-trim (version 0.2.1-rc3, commit
   4231949 used).
+* [PC] J. Radoff, proof-compiler: an optimizing compiler for checkable proofs of finite combinatorial claims,
+  https://github.com/metavert-io/proof-compiler (version 1.0.0; its `core` + `core` pipeline, best of 12 solver
+  seeds).

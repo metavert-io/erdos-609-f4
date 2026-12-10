@@ -37,23 +37,24 @@ construction of Day and Johnson (2017). The full argument and the credits are in
 5. *Lemma G1* (a finite claim) leaves a degree-5 vertex of type (5,3,3), and the *(5,3,3) cover* (another finite
    claim, used with Claims A(1,2), A(2,2) and B) excludes it.
 6. *The six finite claims are proved in Lean:* CNF generators written in Lean with soundness proofs, normal forms
-   proved in Lean, and 34 LRAT certificates (1.87 MB) replayed by an LRAT checker written and proved sound in Lean,
+   proved in Lean, and 34 LRAT certificates (1.59 MB) replayed by an LRAT checker written and proved sound in Lean,
    which the kernel evaluates with `decide +kernel`.
 
 ## Checking it
 
 Requirements: [elan](https://github.com/leanprover/elan) (it installs the pinned Lean 4.33.1), git and curl; about
-13 GB of free memory for the default proof (about 19 GB for `--single`) and about 8 GB of disk. `lake` downloads
+12 GB of free memory for the default proof (about 18 GB for `--single`) and about 8 GB of disk. `lake` downloads
 Mathlib's build cache, so Mathlib is not compiled.
 
 ```
-./reproduce.sh               # the segmented proof (default): about 8.5-11 minutes, 11.4-12.6 GB peak memory
-./reproduce.sh --single      # each certificate in one declaration: about 8-11 minutes, 14-18 GB peak memory
-./reproduce.sh --leanchecker # also replay the compiled proof through the kernel: 5-7 more minutes, 8.7 GB
+./reproduce.sh               # the segmented proof (default): about 5.5 minutes, 11.3 GB peak memory
+./reproduce.sh --single      # each certificate in one declaration: about 5 minutes, 17.1 GB peak memory
+./reproduce.sh --leanchecker # also replay the compiled proof through the kernel: 3 more minutes, 8.5 GB
 ```
 
-Times are for one 2026 Apple-silicon desktop and do not include downloading dependencies; a complete run of
-`./reproduce.sh --leanchecker` in a fresh clone took 19 minutes there. The script:
+Times are for one 2026 Apple-silicon desktop with little else running, and do not include downloading
+dependencies; a complete run of `./reproduce.sh --leanchecker` in a fresh clone took 9.3 minutes there. With
+other jobs running, the same machine took up to twice as long. The script:
 
 1. checks the SHA-256 sums of the sources and build files against `SHA256SUMS`;
 2. fetches the dependencies pinned in `lake-manifest.json` (formal-conjectures 9097e2f, which pins Mathlib 0df444a)
@@ -80,8 +81,9 @@ It ends with `REPRODUCTION OK`, and its exit status is non-zero if any step fail
   the same names, it cannot be imported in the same Lean file as formal-conjectures' `609.lean`.
 
 Not trusted: the SAT solver (CaDiCaL), the proof trimmer (lrat-trim) and the verified checker (cake_lpr) used to find
-and pre-check the certificates, and the scripts that generated the data. Every clause is regenerated inside Lean and
-every proof step is re-checked by the kernel. The proof uses no `sorry`, no `native_decide` and no added axioms.
+and pre-check the certificates, proof-compiler (which found the cover's certificate) and the scripts that generated
+the data. Every clause is regenerated inside Lean and every proof step is re-checked by the kernel. The proof uses no
+`sorry`, no `native_decide` and no added axioms.
 
 ## Layout
 
@@ -102,6 +104,28 @@ frame and lex-leader normal form, Lemma G1 and the (5,3,3) cover (`E609GraphEnc`
 adds the segment checker (`E609Seg`) and replaces `E609G1data`, `E609Cover` and `E609Final` by `E609Insts`,
 `E609G1seg`, `E609G1`, `E609CovSeg`, `E609Cov2` and `E609Final2`.
 
+## Changes in 1.1.0
+
+Version 1.1.0 (10 December 2026) replaces the certificate of the (5,3,3) cover, the largest of the 34, by a smaller
+one: 67,642 LRAT hints instead of 96,262. It was found by the `core` + `core` pipeline of
+[proof-compiler](https://github.com/metavert-io/proof-compiler): the cover's CNF is solved again restricted to the
+clauses that the previous proof used as hints (3,311 of its 71,237 clauses), and then once more (2,882 clauses),
+keeping at each step the smallest proof of 12 solver seeds. Nothing new is trusted: the claim, the CNF generator and
+its soundness proof, the normal form and the checker are unchanged, and the new certificate uses 2,599 clauses of the
+same CNF, all of which the old certificate used too. With its clause ids mapped back to the full CNF it is 278,944
+bytes of trimmed binary LRAT (the old one: 559,856), and cake_lpr verifies it against the unchanged CNF. Only the
+cover's data in the proof files changed: `E609CovSeg` (now 9 segments instead of 13) and the certificate in
+`E609Cover`.
+
+Time and peak memory on the same machine on the same day, one run each:
+
+| | version 1.0.0 | version 1.1.0 |
+|---|---|---|
+| `lake build`, segmented proof (default) | 334 s, 13.6 GB | 318 s, 11.3 GB |
+| `lake build`, single-declaration proof | 325 s, 18.7 GB | 274 s, 17.1 GB |
+| `leanchecker`, segmented module | 211 s, 8.7 GB | 181 s, 8.5 GB |
+| the cover's certificate alone (`certCov` in a file of its own, including 5.7 GB of imports) | 68.7 s, 19.3 GB | 48.0 s, 16.1 GB |
+
 ## Prior work and credit
 
 * ipezygj (13 November 2026): the claim f(4) = 7 and the original computation: hand lemmas, a normal form and
@@ -117,6 +141,8 @@ adds the segment checker (`E609Seg`) and replaces `E609G1data`, `E609Cover` and 
 * The formal-conjectures project: the formal statement. Thomas Bloom's erdosproblems.com: the problem's page.
 * cake_lpr (Yong Kiam Tan and the CakeML developers), CaDiCaL (Armin Biere and co-authors) and lrat-trim (Armin
   Biere and Florian Pollitt): tools used to find and pre-check the certificates.
+* [proof-compiler](https://github.com/metavert-io/proof-compiler) (version 1.0.0): its `core` + `core` pipeline found
+  the cover's certificate in version 1.1.0 (see [Changes in 1.1.0](#changes-in-110)).
 * Codex (OpenAI) and Gemini (Google) proposed lemmas, among them Lemma G1 (Gemini) and the bound Δ ≤ 6 (both). The
   note gives details.
 
@@ -131,8 +157,9 @@ on this repository.
 
 ## How to cite
 
-Jon Radoff, *Erdős Problem #609 for four colours: f(4) = 7 in Lean*, v1.0.0 (2026), Zenodo,
-doi:[10.5281/zenodo.24702001](https://doi.org/10.5281/zenodo.24702001) (all versions: [10.5281/zenodo.24702000](https://doi.org/10.5281/zenodo.24702000)). See also `CITATION.cff`.
+Jon Radoff, *Erdős Problem #609 for four colours: f(4) = 7 in Lean*, v1.1.0 (2026), Zenodo, all versions:
+doi:[10.5281/zenodo.24702000](https://doi.org/10.5281/zenodo.24702000) (v1.0.0: [10.5281/zenodo.24702001](https://doi.org/10.5281/zenodo.24702001)). See also `CITATION.cff`.
+(The DOI of v1.1.0 will be added with its release.)
 
 ## Licences
 

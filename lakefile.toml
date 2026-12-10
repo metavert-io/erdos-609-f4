@@ -1,7 +1,7 @@
 # Erdős Problem #609, the case n = 4: a Lean proof of f(4) = 7.
 # The definitions come from google-deepmind/formal-conjectures (pinned commit below), which also pins Mathlib.
 name = "erdos609_f4"
-version = "1.0.0"
+version = "1.1.0"
 defaultTargets = ["Erdos609F4Seg"]
 
 [[require]]
@@ -9,13 +9,13 @@ name = "formal_conjectures"
 git = "https://github.com/google-deepmind/formal-conjectures"
 rev = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
 
-# Default: the segmented proof (long LRAT certificates split into declarations; 11.4-12.6 GB peak memory).
+# Default: the segmented proof (long LRAT certificates split into declarations; 11.3 GB peak memory).
 [[lean_lib]]
 name = "Erdos609F4Seg"
 srcDir = "proof"
 roots = ["Erdos609_f4_eq_seven_seg"]
 
-# The same proof with every certificate in a single declaration (14-18 GB peak memory).
+# The same proof with every certificate in a single declaration (17.1 GB peak memory).
 [[lean_lib]]
 name = "Erdos609F4Single"
 srcDir = "proof"
