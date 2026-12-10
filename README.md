@@ -1,6 +1,6 @@
 # Erdős Problem #609 for four colours: f(4) = 7 in Lean
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24702001.svg)](https://doi.org/10.5281/zenodo.24702001)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24702000.svg)](https://doi.org/10.5281/zenodo.24702000)
 
 **Claim.** Every colouring of the edges of the complete graph K₁₇ with four colours contains a monochromatic odd
 cycle of length at most 7, and some 4-colouring contains none of length at most 5. In the notation of
@@ -52,9 +52,9 @@ Mathlib's build cache, so Mathlib is not compiled.
 ./reproduce.sh --leanchecker # also replay the compiled proof through the kernel: 3 more minutes, 8.5 GB
 ```
 
-Times are for one 2026 Apple-silicon desktop with little else running, and do not include downloading
-dependencies; a complete run of `./reproduce.sh --leanchecker` in a fresh clone took 9.3 minutes there. With
-other jobs running, the same machine took up to twice as long. The script:
+Times are for one 2026 Apple-silicon desktop with little else running, and do not include downloading dependencies;
+a complete run of `./reproduce.sh --leanchecker` in a fresh clone, with Mathlib's build cache already on the
+machine, took 9.3 minutes there. With other jobs running, the same machine took up to twice as long. The script:
 
 1. checks the SHA-256 sums of the sources and build files against `SHA256SUMS`;
 2. fetches the dependencies pinned in `lake-manifest.json` (formal-conjectures 9097e2f, which pins Mathlib 0df444a)

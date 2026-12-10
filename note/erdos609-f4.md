@@ -1,7 +1,7 @@
 # Erdős Problem #609 for four colours: a Lean proof that f(4) = 7
 
 Jon Radoff, 30 November 2026; revised 10 December 2026 for version 1.1.0, which has a smaller certificate for the
-(5,3,3) cover (sections 4 and 5). This note is licensed under CC BY 4.0.
+(5,3,3) cover (sections 4 to 7). This note is licensed under CC BY 4.0.
 
 ## Summary
 
@@ -144,8 +144,8 @@ quantifies over all colourings or graphs on 9, 10 or 17 vertices. For each, the 
 There are 34 certificates: 32 for the blob claims (1 + 3 + 6 + 22), one for Lemma G1 and one for the cover. They
 were found with CaDiCaL [CaD], trimmed with lrat-trim [LT] and pre-checked with the verified checker cake_lpr [CL];
 as trimmed binary LRAT files they total 1,585,801 bytes, and the proof file stores them as packed numbers. The
-largest is the cover's: 67,642 hints and 278,944 bytes since version 1.1.0, against 96,262 hints and 559,856 bytes
-in version 1.0.0. The smaller one was found by proof-compiler [PC], which solved the cover's formula again
+cover's has the most hints: 67,642 hints and 278,944 bytes since version 1.1.0, against 96,262 hints and 559,856
+bytes in version 1.0.0. The smaller one was found by proof-compiler [PC], which solved the cover's formula again
 restricted to the clauses that the previous proof used as hints, twice; it uses 2,599 of the formula's 71,237
 clauses and refutes the unchanged formula, so it adds nothing to what is trusted. The Lean proof trusts none of
 these tools: every clause is regenerated inside Lean and every proof step is re-checked by the kernel. The checker
@@ -164,8 +164,8 @@ joined by explicit interface clauses (`checkSeg_sound`), which lowers the peak m
   definitions are copied rather than imported because the upstream file imports all of formal-conjectures' support
   library and states the open problem with `sorry`. Since the proof file declares the same names, it cannot be
   imported in the same Lean file as formal-conjectures' `609.lean`.
-* Not trusted: CaDiCaL, lrat-trim, cake_lpr, the Python scripts that produced the certificates and data, and the
-  computers that ran them.
+* Not trusted: CaDiCaL, lrat-trim, cake_lpr, proof-compiler [PC] (which found the cover's certificate), the Python
+  scripts that produced the certificates and data, and the computers that ran them.
 * Re-checks: `leanchecker`, which ships with Lean, replayed every declaration of the compiled proof through the
   kernel again. This guards against declarations that reach the environment without a kernel check. It uses the
   same kernel, so it is not an independent implementation; independent kernels such as lean4lean were not run.
@@ -203,7 +203,8 @@ come from our records of the computation; the certificates themselves are in the
 * **The formal-conjectures project** (Google DeepMind and contributors): the formal statement [FC].
 * **Thomas Bloom's erdosproblems.com**: the problem's page and numbering [EP].
 * **Tools**: cake_lpr (Yong Kiam Tan and the CakeML developers) [CL]; CaDiCaL (Armin Biere and co-authors) [CaD];
-  lrat-trim (Armin Biere and Florian Pollitt) [LT].
+  lrat-trim (Armin Biere and Florian Pollitt) [LT]; proof-compiler, whose `core` + `core` pipeline found the cover's
+  certificate in version 1.1.0 [PC].
 * **Codex (OpenAI) and Gemini (Google)**, asked for lemmas: both proposed the bound Δ ≤ 6 (Lemma 1, which the UNSAT
   cores also showed) and the cube labelling used as a normal form. Codex proposed Claim B, which we also found
   independently. Gemini proposed Lemma G1, and observed that the heavy (5,3,3) graphs are few, which led to the
