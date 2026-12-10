@@ -158,8 +158,7 @@ on this repository.
 ## How to cite
 
 Jon Radoff, *Erdős Problem #609 for four colours: f(4) = 7 in Lean*, v1.1.0 (2026), Zenodo, all versions:
-doi:[10.5281/zenodo.24702000](https://doi.org/10.5281/zenodo.24702000) (v1.0.0: [10.5281/zenodo.24702001](https://doi.org/10.5281/zenodo.24702001)). See also `CITATION.cff`.
-(The DOI of v1.1.0 will be added with its release.)
+doi:[10.5281/zenodo.24702000](https://doi.org/10.5281/zenodo.24702000) (v1.1.0: [10.5281/zenodo.25062632](https://doi.org/10.5281/zenodo.25062632); v1.0.0: [10.5281/zenodo.24702001](https://doi.org/10.5281/zenodo.24702001)). See also `CITATION.cff`.
 
 ## Licences
 
