@@ -11,6 +11,9 @@ license: MIT
 doi: 10.5281/zenodo.24702000
 identifiers:
   - type: doi
+    value: 10.5281/zenodo.25062632
+    description: "Version 1.1.0"
+  - type: doi
     value: 10.5281/zenodo.24702001
     description: "Version 1.0.0"
 keywords:
